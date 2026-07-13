@@ -57,23 +57,9 @@
     });
   });
 
-  const observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-
-        const id = entry.target.id;
-        navLinks.forEach(function (link) {
-          const href = link.getAttribute("href");
-          link.classList.toggle("is-active", href === "#" + id);
-        });
-      });
-    },
-    {
-      rootMargin: "-" + getComputedStyle(document.documentElement).getPropertyValue("--header-height").trim() + " 0px -60% 0px",
-      threshold: 0,
-    }
-  );
+  const header = document.querySelector(".site-header");
+  console.log(navLinks);
+  const observer = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (!entry.isIntersecting) return; const id = entry.target.id; navLinks.forEach(function (link) { const href = link.getAttribute("href"); link.classList.toggle("is-active", href === "#" + id); }); }); }, { rootMargin: `-${header.offsetHeight}px 0px -60% 0px`, threshold: 0, });
 
   sections.forEach(function (section) {
     if (section.id) {
